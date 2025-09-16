@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Sample Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <form class="login-card" action="#" method="post" novalidate>
+      <h1 class="brand">Welcome Back</h1>
+      <p class="lead">Sign in to continue</p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+      <label for="password">Password</label>
+      <div class="password-row">
+        <input id="password" name="password" type="password" placeholder="Enter your password" required minlength="6" />
+        <button type="button" id="toggle" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="row-between">
+        <label class="remember"><input type="checkbox" name="remember" /> Remember me</label>
+        <a class="forgot" href="#">Forgot?</a>
+      </div>
+
+      <button class="primary" type="submit">Sign In</button>
+
+      <p class="signup">Don't have an account? <a href="#">Create one</a></p>
+    </form>
+  </main>
+
+  <script>
+    // Small JS to toggle password visibility
+    (function(){
+      const pw = document.getElementById('password');
+      const btn = document.getElementById('toggle');
+      btn.addEventListener('click', () => {
+        if (pw.type === 'password') {
+          pw.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          pw.type = 'password';
+          btn.textContent = 'Show';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
